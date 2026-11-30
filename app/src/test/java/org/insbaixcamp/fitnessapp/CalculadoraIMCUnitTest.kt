@@ -75,4 +75,75 @@ class CalculadoraIMCUnitTest {
         // Assert
         assertEquals(24.22, resultat, 0.1)
     }
+
+    // --- Exercici autònom (Activitat 2) ---
+
+    @Test
+    fun calcularIMC_U01_pes72_5Alcada175_retorna2367() {
+        // Arrange
+        val pes = 72.5
+        val alcada = 175
+        // Act
+        val resultat = CalculadoraIMC.calcularIMC(pes, alcada)
+        // Assert
+        assertEquals(23.67, resultat, 0.000001)
+    }
+
+    @Test
+    fun calcularIMC_U02_pes65_0Alcada173_retorna2172() {
+        // Arrange
+        val pes = 65.0
+        val alcada = 173
+        // Act
+        val resultat = CalculadoraIMC.calcularIMC(pes, alcada)
+        // Assert
+        assertEquals(21.72, resultat, 0.000001)
+    }
+
+    @Test
+    fun calcularIMC_U03_pes1_0Alcada1_retorna10000() {
+        // Arrange
+        val pes = 1.0
+        val alcada = 1
+        // Act
+        val resultat = CalculadoraIMC.calcularIMC(pes, alcada)
+        // Assert
+        assertEquals(10000.0, resultat, 0.000001)
+    }
+
+    @Test
+    fun calcularIMC_U04_pes0_0Alcada0_retorna0() {
+        // Arrange
+        val pes = 0.0
+        val alcada = 0
+        // Act
+        val resultat = CalculadoraIMC.calcularIMC(pes, alcada)
+        // Assert
+        assertEquals(0.0, resultat, 0.000001)
+    }
+
+    @Test
+    fun calcularIMC_U05_pesNegatiuValidAlcada180_retorna0() {
+        // Arrange
+        val pes = -0.01
+        val alcada = 180
+        // Act
+        val resultat = CalculadoraIMC.calcularIMC(pes, alcada)
+        // Assert
+        assertEquals(0.0, resultat, 0.000001)
+    }
+
+    // --- Nou requisit: valors no finits (Activitat 4) ---
+
+    @Test
+    fun calcularIMC_pesNaN_retorna0() {
+        val resultat = CalculadoraIMC.calcularIMC(Double.NaN, 170)
+        assertEquals(0.0, resultat, 0.000001)
+    }
+
+    @Test
+    fun calcularIMC_pesInfinite_retorna0() {
+        val resultat = CalculadoraIMC.calcularIMC(Double.POSITIVE_INFINITY, 170)
+        assertEquals(0.0, resultat, 0.000001)
+    }
 }
