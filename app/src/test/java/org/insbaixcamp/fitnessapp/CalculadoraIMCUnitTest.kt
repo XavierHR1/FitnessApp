@@ -62,4 +62,17 @@ class CalculadoraIMCUnitTest {
         val imc = CalculadoraIMC.calcularIMC(-70.0, 170)
         assertEquals(0.0, imc, 0.0)
     }
+
+    @Test
+    fun calcularIMC_pes70Alcada170_retorna2422() {
+        // Arrange
+        val pes = 70.0
+        val alcada = 170
+
+        // Act
+        val resultat = CalculadoraIMC.calcularIMC(pes, alcada)
+
+        // Assert
+        assertEquals(24.22, resultat, 0.1)
+    }
 }
