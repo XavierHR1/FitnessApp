@@ -30,13 +30,15 @@ Aplicación Android profesional desarrollada en **Kotlin** utilizando **Jetpack 
 - **Red:** Retrofit 3 & Gson (consumo de API de ejercicios).
 - **Carga de Imágenes:** Coil 3 (`coil-compose` y `coil-network-okhttp`).
 - **Gestión de Estado & ViewModel:** Arquitectura MVVM con `TrainingViewModel` (`ui.vm`).
-- **Pruebas (Testing):** JUnit (pruebas unitarias para `CalculadoraIMCUnitTest`).
+- **Pruebas (Testing):** JUnit 4, AndroidX Test, Compose UI Testing (`androidTest` y `test`).
 - **Permisos de Red:** Configuración en `AndroidManifest.xml` (`INTERNET` y `ACCESS_NETWORK_STATE`).
 
-## 🧪 Pruebas Unitarias
+## 🧪 Pruebas y Calidad de Códido (Testing)
 
-El proyecto incluye un conjunto completo de pruebas unitarias para validar con precisión el cálculo del IMC bajo diferentes escenarios (valores estándar, alturas extremas, datos nulos o negativos):
-- `CalculadoraIMCUnitTest`
+El proyecto implementa una suite completa de pruebas siguiendo buenas prácticas de desarrollo:
+- **Pruebas Unitàries (`CalculadoraIMCUnitTest`):** 15 casos de prueba completos que validan la lógica de cálculo del IMC bajo escenarios normales, límites, inválidos y valores no finitos (`Double.NaN`, `Double.POSITIVE_INFINITY`).
+- **Pruebas de Integración (`PreferencesIntegrationTest`):** Verificación de lectura y escritura en `SharedPreferencesManager` utilizando el contexto de Android.
+- **Pruebas de Interfaz UI (`WeightTrackingIntegrationTest`):** Pruebas instrumentadas con Compose UI Rule simulando interacciones del usuario en `WeightTrackingScreen` y validando la actualización del IMC.
 
 ## 📦 Estructura del Proyecto
 
