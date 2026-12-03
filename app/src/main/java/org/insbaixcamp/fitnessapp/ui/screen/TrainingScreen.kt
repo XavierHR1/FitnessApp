@@ -22,6 +22,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.lifecycle.viewmodel.compose.viewModel
 import org.insbaixcamp.fitnessapp.ui.component.ExerciseItem
 import org.insbaixcamp.fitnessapp.ui.vm.TrainingViewModel
@@ -30,9 +35,26 @@ import org.insbaixcamp.fitnessapp.ui.vm.TrainingViewModel
 fun TrainingScreen(
     viewModel: TrainingViewModel = viewModel()
 ) {
-    val exercises = viewModel.exercises
-    val isLoading = viewModel.isLoading
-    val error = viewModel.error
+    val listState = rememberLazyListState()
+    val nearEnd by remember(listState, viewModel) {
+        derivedStateOf {
+            val lastVisible = listState.layoutInfo
+                .visibleItemsInfo.lastOrNull()?.index ?: -1
+            val total = viewModel.exercises.size
+            total > 0 && lastVisible >= 0 && lastVisible >= total - 6
+        }
+    }
+
+    LaunchedEffect(
+        nearEnd,
+        viewModel.exercises.size,
+        viewModel.isLoading,
+        viewModel.error
+    ) {
+        if (nearEnd && !viewModel.isLoading && viewModel.error == null) {
+            viewModel.loadMore()
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -48,17 +70,18 @@ fun TrainingScreen(
         )
 
         LazyColumn(
+            state = listState,
             verticalArrangement = Arrangement.spacedBy(12.dp),
             contentPadding = PaddingValues(bottom = 16.dp)
         ) {
             items(
-                items = exercises,
+                items = viewModel.exercises,
                 key = { it.exerciseId }
             ) { exercise ->
                 ExerciseItem(exercise)
             }
 
-            if (isLoading) {
+            if (viewModel.isLoading) {
                 item {
                     Box(
                         modifier = Modifier
@@ -71,7 +94,7 @@ fun TrainingScreen(
                 }
             }
 
-            if (error != null) {
+            viewModel.error?.let { message ->
                 item {
                     Column(
                         modifier = Modifier
@@ -80,41 +103,18 @@ fun TrainingScreen(
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
                         Text(
-                            text = error,
+                            text = message,
                             color = MaterialTheme.colorScheme.error,
                             style = MaterialTheme.typography.bodyMedium
                         )
                         Spacer(Modifier.height(8.dp))
                         Button(
-                            onClick = {
-                                if (exercises.isEmpty()) {
-                                    viewModel.loadExercises()
-                                } else {
-                                    viewModel.loadMore()
-                                }
-                            },
+                            onClick = { viewModel.loadMore() },
                             shape = RoundedCornerShape(12.dp),
                             colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
                         ) {
                             Text("Tornar a provar")
                         }
-                    }
-                }
-            }
-
-            if (viewModel.hasNextPage && !isLoading && error == null) {
-                item {
-                    Button(
-                        onClick = {
-                            viewModel.loadMore()
-                        },
-                        shape = RoundedCornerShape(12.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(vertical = 8.dp)
-                    ) {
-                        Text("Carregar més exercicis", fontWeight = FontWeight.Bold)
                     }
                 }
             }
