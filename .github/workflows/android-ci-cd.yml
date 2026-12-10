@@ -1,0 +1,88 @@
+name: FitnessApp CI/CD
+
+on:
+  push:
+    branches: [ "master", "main" ]
+  pull_request:
+    branches: [ "master", "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unit-tests:
+    name: Unit Testing
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descarregar el codi
+        uses: actions/checkout@v4
+
+      - name: Configurar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Donar permisos a Gradle
+        run: chmod +x gradlew
+
+      - name: Executar proves unitàries
+        run: ./gradlew :app:testDebugUnitTest
+
+  lint:
+    name: Android Lint
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descarregar el codi
+        uses: actions/checkout@v4
+
+      - name: Configurar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Donar permisos a Gradle
+        run: chmod +x gradlew
+
+      - name: Executar Android Lint
+        run: ./gradlew :app:lintDebug
+
+      - name: Guardar informe Lint
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lint-report
+          path: app/build/reports/lint-results-debug.html
+          retention-days: 15
+
+  build-apk:
+    name: Build Debug APK
+    needs: [unit-tests, lint]
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descarregar el codi
+        uses: actions/checkout@v4
+
+      - name: Configurar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Donar permisos a Gradle
+        run: chmod +x gradlew
+
+      - name: Compilar APK Debug
+        run: ./gradlew :app:assembleDebug
+
+      - name: Pujar APK com a Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FitnessAppB-debug
+          path: app/build/outputs/apk/debug/*.apk
+          retention-days: 30
