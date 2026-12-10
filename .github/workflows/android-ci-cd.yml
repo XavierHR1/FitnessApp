@@ -17,7 +17,7 @@ env:
 jobs:
   unit-tests:
     name: Unit Testing
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Descarregar el codi
@@ -29,8 +29,10 @@ jobs:
           distribution: temurin
           java-version: ${{ env.JAVA_VERSION }}
 
-      - name: Instal·lar la plataforma Android
-        run: sdkmanager "$ANDROID_PLATFORM"
+      - name: Configurar l’SDK d’Android
+        uses: android-actions/setup-android@v4.0.4
+        with:
+          packages: ${{ env.ANDROID_PLATFORM }}
 
       - name: Executar proves unitàries
         run: bash ./gradlew :app:testDebugUnitTest
@@ -45,7 +47,7 @@ jobs:
 
   lint:
     name: Android Lint
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Descarregar el codi
@@ -57,8 +59,10 @@ jobs:
           distribution: temurin
           java-version: ${{ env.JAVA_VERSION }}
 
-      - name: Instal·lar la plataforma Android
-        run: sdkmanager "$ANDROID_PLATFORM"
+      - name: Configurar l’SDK d’Android
+        uses: android-actions/setup-android@v4.0.4
+        with:
+          packages: ${{ env.ANDROID_PLATFORM }}
 
       - name: Executar Android Lint
         run: bash ./gradlew :app:lintDebug
@@ -74,7 +78,7 @@ jobs:
   ui-tests:
     name: Android Instrumented Tests
     needs: [unit-tests, lint]
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
 
     steps:
@@ -87,8 +91,10 @@ jobs:
           distribution: temurin
           java-version: ${{ env.JAVA_VERSION }}
 
-      - name: Instal·lar la plataforma Android
-        run: sdkmanager "$ANDROID_PLATFORM"
+      - name: Configurar l’SDK d’Android
+        uses: android-actions/setup-android@v4.0.4
+        with:
+          packages: ${{ env.ANDROID_PLATFORM }}
 
       - name: Habilitar l'acceleració KVM
         run: |
@@ -116,7 +122,7 @@ jobs:
   build-apk:
     name: Build Debug APK
     needs: ui-tests
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - name: Descarregar el codi
@@ -128,8 +134,10 @@ jobs:
           distribution: temurin
           java-version: ${{ env.JAVA_VERSION }}
 
-      - name: Instal·lar la plataforma Android
-        run: sdkmanager "$ANDROID_PLATFORM"
+      - name: Configurar l’SDK d’Android
+        uses: android-actions/setup-android@v4.0.4
+        with:
+          packages: ${{ env.ANDROID_PLATFORM }}
 
       - name: Compilar APK Debug
         run: bash ./gradlew :app:assembleDebug
