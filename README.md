@@ -36,7 +36,7 @@ Aplicación Android profesional desarrollada en **Kotlin** utilizando **Jetpack 
 ## 🧪 Pruebas y Calidad de Códido (Testing)
 
 El proyecto implementa una suite completa de pruebas siguiendo buenas prácticas de desarrollo:
-- **Pruebas Unitàries (`CalculadoraIMCUnitTest`):** 15 casos de prueba completos que validan la lógica de cálculo del IMC bajo escenarios normales, límites, inválidos y valores no finitos (`Double.NaN`, `Double.POSITIVE_INFINITY`).
+- **Pruebas Unitarias (`CalculadoraIMCUnitTest`):** 15 casos de prueba completos que validan la lógica de cálculo del IMC bajo escenarios normales, límites, inválidos y valores no finitos (`Double.NaN`, `Double.POSITIVE_INFINITY`).
 - **Pruebas de Integración (`PreferencesIntegrationTest`):** Verificación de lectura y escritura en `SharedPreferencesManager` utilizando el contexto de Android.
 - **Pruebas de Interfaz UI (`WeightTrackingIntegrationTest`):** Pruebas instrumentadas con Compose UI Rule simulando interacciones del usuario en `WeightTrackingScreen` y validando la actualización del IMC.
 
